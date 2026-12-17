@@ -45,7 +45,7 @@ Output: out/errors.csv and out/errors.json.
 Repeating the fits
 ------------------
     python run_all.py --refit 230Th 232Th        selected nuclei
-    python run_all.py --refit all                all nuclei (several hours; model E of 240Pu alone takes about one hour)
+    python run_all.py --refit all                all nuclei (about 40 minutes on a two-core machine)
 
 Fitted quantities   ground-band levels 2+ to 12+ and all adopted members of the K = 0+_2 and gamma bands,
                     equal weights

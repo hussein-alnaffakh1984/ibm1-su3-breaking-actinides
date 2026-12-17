@@ -4,7 +4,7 @@
     python run_all.py                 recompute every table from the stored parameters (about 2 min)
     python run_all.py --errors        also parameter uncertainties and correlation matrices
     python run_all.py --refit 230Th   repeat the least-squares fits of one or more nuclei (slow)
-    python run_all.py --refit all     repeat all fits (several hours on a desktop computer)
+    python run_all.py --refit all     repeat all fits (about 40 minutes)
 
 Output: CSV files in the folder out/ and a line-by-line comparison with results.json.
 """
