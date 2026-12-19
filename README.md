@@ -2,7 +2,7 @@
 
 Code and numerical results for the paper
 
-> H. A. H. Al-Naffakh, F. I. Sharrad, N. S. A. Bagish, *Constraints on SU(3) symmetry breaking from the E2 decay of the K = 0+_2 bands in 230,232Th, 234-238U and 238,240Pu*
+> H. A. H. Al-Naffakh, F. I. Sharrad, N. S. A. Bagish, *E2 and M1 decay of the K = 0+_2 and gamma bands of 230,232Th, 234-238U and 238,240Pu and the breaking of SU(3) symmetry in the interacting boson model*
 
 The interacting boson model (sd IBM-1) is diagonalised without truncation in an m-scheme basis. Five Hamiltonians that break the SU(3) symmetry are fitted to the ground, K = 0+_2 and gamma bands of seven actinide nuclei, and the unfitted B(E2) values of the K = 0+_2 -> ground transitions are compared with experiment.
 
@@ -13,6 +13,8 @@ ibm1.py            m-scheme construction of the sd-boson operators (M = 0 block)
 ibm1_models.py     Hamiltonian with the symmetry-breaking terms, band identification, least-squares fits,
                    B(E2) values and SU(3) content
 run_all.py         regenerates every table of the paper and compares the numbers with results.json
+m1.py              B(M1) values and E2/M1 mixing ratios
+pes.py             potential energy surfaces
 results.json       experimental input (ENSDF levels and B(E2) values), fitted parameters, calculated levels,
                    B(E2) values, SU(3) content and chi-square values of all models
 requirements.txt   library versions with which the results were produced (Python 3.13)
@@ -29,11 +31,16 @@ The script diagonalises the Hamiltonian of every nucleus and model with the stor
 the gamma -> ground strengths, recomputes the B(E2) values, the SU(3) content of the 0+_2 state and chi-square,
 writes them to out/ and prints the largest difference from results.json:
 
-    out/parameters.csv     Tables 2 and 7
-    out/levels.csv         Fig. 2 and Tables 8-15
+    out/parameters.csv     Tables 2 and 10
+    out/levels.csv         Fig. 2 and Tables 11-18
     out/be2.csv            Tables 3 and 4
     out/chi2.csv           first four rows of Table 5
     out/su3_content.csv    Table 6
+
+B(M1) values and mixing ratios, and the potential energy surfaces:
+
+    python m1.py           out/m1.csv   Tables 7 and 8, Fig. 4 (python m1.py --check tests the formulas)
+    python pes.py          out/pes.csv  Table 9 and Fig. 5
 
 Parameter uncertainties and correlations (adds about 1 minute)
 --------------------------------------------------------------
