@@ -2,7 +2,7 @@
 
 Code and numerical results for the paper
 
-> H. A. H. Al-Naffakh, F. I. Sharrad, N. S. A. Bagish, *E2 decay of the K = 0+_2 bands in 230,232Th, 234-238U and 238,240Pu: how much SU(3) breaking do the data allow?*
+> H. A. H. Al-Naffakh, F. I. Sharrad, N. S. A. Bagish, *Constraints on SU(3) symmetry breaking from the E2 decay of the K = 0+_2 bands in 230,232Th, 234-238U and 238,240Pu*
 
 The interacting boson model (sd IBM-1) is diagonalised without truncation in an m-scheme basis. Five Hamiltonians that break the SU(3) symmetry are fitted to the ground, K = 0+_2 and gamma bands of seven actinide nuclei, and the unfitted B(E2) values of the K = 0+_2 -> ground transitions are compared with experiment.
 
