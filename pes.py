@@ -5,7 +5,8 @@ E(beta, gamma) is the expectation value of H in the condensate
 measured from beta = 0. Every term of H is evaluated exactly in the complete space
 for n = 1..4 bosons; its value for N bosons follows from  <O>_N = sum_k C(N,k) c_k.
 
-    python pes.py           writes out/pes.csv (position and depth of the minimum)
+    python pes.py           writes out/pes.csv (position and depth of the minimum, refined along gamma = 0,
+                            and the lowest point on the oblate axis gamma = 60 deg)
 """
 import csv, itertools, json, math, os, sys
 import numpy as np
@@ -108,6 +109,31 @@ def coefficients():
     return Bg, Gg, c
 
 
+def energy_line(ops, q, N, gamma_deg):
+    """E(beta) along a fixed gamma, from the exact n = 1..4 values continued to N bosons."""
+    g = np.radians(gamma_deg)
+
+    def E(b):
+        cs = {k: [] for k in TERMS}
+        for n in (1, 2, 3, 4):
+            v = condensate(ops[n][0], n, b, g)
+            for k in TERMS:
+                e = v @ ops[n][1][k] @ v
+                cs[k].append(e - sum(math.comb(n, m) * cs[k][m - 1] for m in range(1, n)))
+        t = {k: sum(math.comb(N, m) * cs[k][m - 1] for m in range(1, 5)) for k in TERMS}
+        return (q['a1'] * t['LL'] + q['a2'] * (t['AA'] + q['chi'] * t['AB'] + q['chi'] ** 2 * t['BB']) + q['a3'] * t['LL2']
+                + q['eps'] * t['nd'] + q['eta'] * t['PP0'] + q['kap'] * t['PP6'])
+    return E
+
+
+def refine(ops, q, N, gamma_deg, b0):
+    """Minimum along a fixed gamma near the grid value b0 (Brent, tolerance 1e-6)."""
+    from scipy.optimize import minimize_scalar
+    E = energy_line(ops, q, N, gamma_deg); e0 = E(1e-9)
+    r = minimize_scalar(E, bounds=(max(1e-3, b0 - 0.1), b0 + 0.1), method='bounded', options={'xatol': 1e-6})
+    return float(r.x), float(r.fun - e0)
+
+
 def surface(c, q, N):
     t = {k: sum(math.comb(N, m) * c[k][m - 1] for m in range(1, 5)) for k in TERMS}
     E = (q['a1'] * t['LL'] + q['a2'] * (t['AA'] + q['chi'] * t['AB'] + q['chi'] ** 2 * t['BB']) + q['a3'] * t['LL2']
@@ -117,13 +143,16 @@ def surface(c, q, N):
 
 if __name__ == '__main__':
     R = json.load(open(os.path.join(HERE, 'results.json')))
-    Bg, Gg, c = coefficients(); rows = []
+    Bg, Gg, c = coefficients(); rows = []; ops = {n: operators(n) for n in (1, 2, 3, 4)}
     for nuc in ('230Th', '232Th', '234U', '236U', '238U', '238Pu', '240Pu'):
         for mod in 'SABCDE':
             Z = surface(c, R['RES'][nuc + '|' + mod]['q'], R['NUC'][nuc]['N'])
-            i, j = np.unravel_index(np.argmin(Z), Z.shape)
-            rows.append(dict(nucleus=nuc, model=mod, N=R['NUC'][nuc]['N'], beta_min=Bg[i, j], gamma_min_deg=np.degrees(Gg[i, j]),
-                             E_min_MeV=Z[i, j], E_oblate_MeV=Z[-1].min(), barrier_gamma_MeV=Z[-1].min() - Z[i, j]))
+            i, j = np.unravel_index(np.argmin(Z), Z.shape); q = R['RES'][nuc + '|' + mod]['q']; N = R['NUC'][nuc]['N']
+            assert i == 0, (nuc, mod, 'minimum off the prolate axis')
+            bmin, emin = refine(ops, q, N, 0.0, Bg[i, j])
+            jo = int(np.argmin(Z[-1])); bobl, eobl = refine(ops, q, N, 60.0, Bg[-1, jo]) if 0 < jo < Z.shape[1] - 1 else (Bg[-1, jo], Z[-1, jo])
+            rows.append(dict(nucleus=nuc, model=mod, N=N, beta_min=bmin, gamma_min_deg=0.0, E_min_MeV=emin,
+                             beta_oblate=bobl, E_oblate_MeV=eobl, oblate_interior=0 < jo < Z.shape[1] - 1, E_oblate_minus_min_MeV=eobl - emin))
     os.makedirs(os.path.join(HERE, 'out'), exist_ok=True)
     with open(os.path.join(HERE, 'out', 'pes.csv'), 'w', newline='') as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)

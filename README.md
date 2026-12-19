@@ -2,7 +2,7 @@
 
 Code and numerical results for the paper
 
-> H. A. H. Al-Naffakh, F. I. Sharrad, N. S. A. Bagish, *E2 and M1 decay of the K = 0+_2 and gamma bands of 230,232Th, 234-238U and 238,240Pu and the breaking of SU(3) symmetry in the interacting boson model*
+> H. A. H. Al-Naffakh, F. I. Sharrad, N. S. A. Bagish, *E2 and M1 decay of the K = 0+_2 and gamma bands of 230,232Th, 234,236,238U and 238,240Pu and the breaking of SU(3) symmetry in the interacting boson model*
 
 The interacting boson model (sd IBM-1) is diagonalised without truncation in an m-scheme basis. Five Hamiltonians that break the SU(3) symmetry are fitted to the ground, K = 0+_2 and gamma bands of seven actinide nuclei, and the unfitted B(E2) values of the K = 0+_2 -> ground transitions are compared with experiment.
 
@@ -12,7 +12,7 @@ Files
 ibm1.py            m-scheme construction of the sd-boson operators (M = 0 block) and SU(3) Casimir projection
 ibm1_models.py     Hamiltonian with the symmetry-breaking terms, band identification, least-squares fits,
                    B(E2) values and SU(3) content
-run_all.py         regenerates every table of the paper and compares the numbers with results.json
+run_all.py         regenerates Tables 2-4, 6 and 10-18 and the first four rows of Table 5, and compares the numbers with results.json
 m1.py              B(M1) values and E2/M1 mixing ratios
 pes.py             potential energy surfaces
 results.json       experimental input (ENSDF levels and B(E2) values), fitted parameters, calculated levels,
@@ -39,8 +39,8 @@ writes them to out/ and prints the largest difference from results.json:
 
 B(M1) values and mixing ratios, and the potential energy surfaces:
 
-    python m1.py           out/m1.csv   Tables 7 and 8, Fig. 4 (python m1.py --check tests the formulas)
-    python pes.py          out/pes.csv  Table 9 and Fig. 5
+    python m1.py           out/m1.csv   Tables 7 and 8 and the data of Fig. 4 (python m1.py --check tests the formulas)
+    python pes.py          out/pes.csv  Table 9 (minima of the surfaces shown in Fig. 5)
 
 Parameter uncertainties and correlations (adds about 1 minute)
 --------------------------------------------------------------
@@ -71,7 +71,7 @@ Nuclei: 230Th, 232Th, 234U, 236U, 238U, 238Pu, 240Pu; "238U*" is 238U with the K
 level in place of the band on the 927.2-keV level.
 ```
 
-The folder `tables/` holds the output of `python run_all.py --errors` and of `python run_all.py --refit all` as produced for the paper.
+The folder `tables/` holds the output of `python run_all.py`, `python run_all.py --errors`, `python run_all.py --refit all`, `python m1.py` and `python pes.py` as produced for the paper.
 
 ## Contact
 

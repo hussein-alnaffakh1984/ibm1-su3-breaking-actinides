@@ -3,6 +3,7 @@
 T(M1) = sqrt(3/4pi) [ g L + B (Q x L)^(1) + C n_d L ]        (mu_N)
 Q is the quadrupole operator of T(E2), with chi_E2. The term in g gives no transitions.
 B is fixed by delta(2+_gamma -> 2+_g) = 23(10) of 232Th and used for all nuclei; C = 0.
+Energies: experimental where both levels are known, otherwise calculated (column E_gamma_from).
 
     python m1.py            writes out/m1.csv
     python m1.py --check    compares the matrix-element formulas with a direct
@@ -22,12 +23,15 @@ WU_M1 = 1.790                                  # mu_N^2 per W.u.
 DELTA_REF = ('232Th', 23.0, 10.0)              # nucleus, delta, uncertainty
 TRANS = [('gm', 2, 'g', 2), ('gm', 3, 'g', 2), ('gm', 3, 'g', 4), ('gm', 4, 'g', 4),
          ('b', 2, 'g', 2), ('b', 4, 'g', 4), ('gm', 2, 'b', 2)]
-# measured values of the evaluated data (ENSDF); None: no uncertainty quoted
-DELTA_EXP = {('232Th', 'gm', 2, 'g', 2): (23, 10), ('238U', 'gm', 2, 'g', 2): (10, None),
-             ('238U*', 'gm', 2, 'g', 2): (10, None), ('238Pu', 'gm', 2, 'g', 2): (23, None),
-             ('238Pu', 'gm', 3, 'g', 2): (31, None), ('238Pu', 'gm', 3, 'g', 4): (44, None)}
-BM1_EXP = {('232Th', 'gm', 2, 'g', 2): 2.4e-5, ('238U', 'gm', 2, 'g', 2): 2.0e-4,
-           ('238U*', 'gm', 2, 'g', 2): 2.0e-4, ('238U*', 'b', 2, 'g', 2): 3.4e-4}      # W.u.
+# measured values of the evaluated data (ENSDF, refs. in the paper)
+# mixing ratios: (value, +unc, -unc, relation); relation '>' marks a lower limit
+DELTA_EXP = {('232Th', 'gm', 2, 'g', 2): (23.0, 10.0, 10.0, ''), ('238U', 'gm', 2, 'g', 2): (10.0, 1.5, 1.4, ''),
+             ('238U*', 'gm', 2, 'g', 2): (10.0, 1.5, 1.4, ''), ('238Pu', 'gm', 2, 'g', 2): (23.0, None, None, '>'),
+             ('238Pu', 'gm', 3, 'g', 2): (31.0, None, None, '>'), ('238Pu', 'gm', 3, 'g', 4): (44.0, 72.0, 8.0, '')}
+# B(M1) in W.u.: (value, unc)
+BM1_EXP = {('232Th', 'gm', 2, 'g', 2): (2.4e-5, 2.2e-5), ('238U', 'gm', 2, 'g', 2): (2.0e-4, 0.6e-4),
+           ('238U*', 'gm', 2, 'g', 2): (2.0e-4, 0.6e-4), ('238U', 'b', 2, 'g', 2): (1.1e-4, 0.8e-4),
+           ('238U*', 'b', 2, 'g', 2): (3.4e-4, 0.6e-4)}
 
 
 def wu_e2(A):
@@ -131,8 +135,10 @@ def table(R):
                 B_M1_Wu=m1 ** 2 / (2 * la + 1) / WU_M1,
                 B_M1_Wu_low=(K * Blo * y['ql']) ** 2 / (2 * la + 1) / WU_M1,
                 B_M1_Wu_high=(K * Bhi * y['ql']) ** 2 / (2 * la + 1) / WU_M1,
-                B_M1_exp_Wu=BM1_EXP.get(t, ''), delta=0.835 * y['eg'] * e2 / m1,
-                delta_exp=DELTA_EXP.get(t, ('', ''))[0], delta_exp_unc=DELTA_EXP.get(t, ('', ''))[1] or '',
+                B_M1_exp_Wu=BM1_EXP.get(t, ('', ''))[0], B_M1_exp_unc=BM1_EXP.get(t, ('', ''))[1],
+                delta=0.835 * y['eg'] * e2 / m1,
+                delta_exp=DELTA_EXP.get(t, ('', '', '', ''))[0], delta_exp_up=DELTA_EXP.get(t, ('', '', '', ''))[1] or '',
+                delta_exp_down=DELTA_EXP.get(t, ('', '', '', ''))[2] or '', delta_exp_relation=DELTA_EXP.get(t, ('', '', '', ''))[3],
                 QL_over_Q=y['ql'] / y['rq'], ndL_over_QL=y['ndl'] / y['ql'], B_muN=Bc, eB_eb=y['eB']))
     return rows
 
